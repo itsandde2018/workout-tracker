@@ -1,0 +1,10 @@
+{
+  "name": "Workout Tracker — ตารางออกกำลังกายส่วนตัว",
+  "short_name": "WorkoutPro",
+  "description": "แอพบันทึกการออกกำลังกายจาก Google Sheet พร้อมภาพประกอบ ตัวจับเวลาพัก บันทึก Rep และ Set",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "lang": "th"
+}

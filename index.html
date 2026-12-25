@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0F17" />
+  <title>Workout Tracker — ตารางออกกำลังกายส่วนตัว</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sticky Top Header -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-icon">🏋️</div>
+          <div>
+            <div class="brand-title">Workout Tracker</div>
+            <div class="brand-sub" id="programSubtitle">ดัมเบล • ม้านั่ง • บาร์ดึง • เสื่อ</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="openRestTimerBtn" title="เปิดตัวจับเวลาพัก">
+            ⏱️ พัก
+          </button>
+          <a class="icon-btn" id="openSheetLink" href="#" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheet ต้นฉบับ">
+            📊 Sheet
+          </a>
+        </div>
+      </div>
+
+      <!-- Program Switcher (3-Day / 4-Day) -->
+      <div class="program-switcher" role="tablist">
+        <button class="program-btn" data-program="3day" id="progBtn3day">
+          ตาราง 3 วัน (PPL)
+        </button>
+        <button class="program-btn active" data-program="4day" id="progBtn4day">
+          ตาราง 4 วัน (PPL+Core)
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="main-content">
+      <!-- TAB 1: WORKOUT VIEW -->
+      <section id="viewWorkout">
+        <!-- Day Selector -->
+        <div class="day-tabs" id="dayTabs"></div>
+
+        <!-- Session Progress & Controls -->
+        <div class="session-card">
+          <div class="session-top">
+            <div>
+              <div class="session-day-title" id="sessionDayTitle">วันจันทร์ — Push Day</div>
+              <div class="session-day-sub" id="sessionDaySub">อก • ไหล่ • หลังแขน</div>
+            </div>
+            <div class="session-controls">
+              <button class="btn-secondary" id="toggleWorkoutTimerBtn">▶ เริ่มจับเวลา</button>
+              <button class="btn-primary" id="finishWorkoutBtn">✓ จบการฝึก</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">เวลาฝึก</div>
+              <div class="stat-value" id="statDuration">00:00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">เซ็ตที่ทำแล้ว</div>
+              <div class="stat-value" id="statSets">0 / 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">ปริมาณรวม (Vol)</div>
+              <div class="stat-value" id="statVolume">0 kg</div>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="sessionProgressFill" style="width: 0%"></div>
+          </div>
+
+          <div class="session-options-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="autoRestToggle" checked />
+              เริ่มจับเวลาพักอัตโนมัติเมื่อติ๊กจบเซ็ต
+            </label>
+            <button class="set-mod-btn" id="resetDayBtn">↺ รีเซ็ตวันนี้</button>
+          </div>
+        </div>
+
+        <!-- Bench Safety & Rest Days Banner -->
+        <div class="safety-banner">
+          <span>⚠️ <strong>เตือนความปลอดภัย:</strong> ห้ามใช้พนักพิงระดับ 6 (Decline) และเช็กระดับม้านั่งก่อนเล่น</span>
+          <button id="openSafetyModalBtn">ดูคู่มือ</button>
+        </div>
+
+        <!-- Exercise Cards List -->
+        <div class="exercise-list" id="exerciseList"></div>
+      </section>
+
+      <!-- TAB 2: HISTORY VIEW -->
+      <section id="viewHistory" style="display: none;">
+        <div class="history-header">
+          <div>
+            <h2 style="font-size: 1.15rem; font-weight: 700;">ประวัติการฝึก & ส่งออกข้อมูล</h2>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">บันทึกอัตโนมัติในเครื่อง สามารถส่งออกเป็น CSV เปิดใน Excel / Google Sheet ได้</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-primary" id="exportCsvBtn">📥 Export CSV</button>
+            <button class="btn-secondary" id="exportJsonBtn">💾 Backup JSON</button>
+            <label class="btn-secondary" style="cursor: pointer;">
+              📤 Import JSON
+              <input type="file" id="importJsonInput" accept=".json" style="display: none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom: 16px;">
+          <div class="stat-box">
+            <div class="stat-label">จำนวนครั้งที่ฝึก</div>
+            <div class="stat-value" id="histTotalWorkouts">0 ครั้ง</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">เซ็ตสะสมทั้งหมด</div>
+            <div class="stat-value" id="histTotalSets">0 เซ็ต</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">น้ำหนักรวมสะสม</div>
+            <div class="stat-value" id="histTotalVolume">0 kg</div>
+          </div>
+        </div>
+
+        <div id="historyList"></div>
+      </section>
+
+      <!-- TAB 3: GUIDE VIEW -->
+      <section id="viewGuide" style="display: none;">
+        <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">คู่มือม้านั่ง & วันพัก</h2>
+        <div id="guideContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Rest Timer Drawer -->
+  <div class="rest-timer-bar" id="restTimerBar">
+    <div class="timer-top-row">
+      <div class="timer-left">
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring-svg" viewBox="0 0 52 52">
+            <circle class="timer-ring-bg" cx="26" cy="26" r="22"></circle>
+            <circle class="timer-ring-fg" id="timerRingFg" cx="26" cy="26" r="22" stroke-dasharray="138.23" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="timer-digits" id="restTimerDigits">01:30</div>
+        </div>
+        <div>
+          <div class="timer-label-title" id="restTimerTitle">กำลังพักระหว่างเซ็ต</div>
+          <div class="timer-label-sub" id="restTimerExercise">พักกล้ามเนื้อเตรียมเซ็ตถัดไป</div>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-ctrl-btn" id="restMinus15Btn">-15วิ</button>
+        <button class="timer-ctrl-btn" id="restPlus15Btn">+15วิ</button>
+        <button class="timer-ctrl-btn primary" id="restPauseBtn">พักชั่วคราว</button>
+        <button class="timer-ctrl-btn" id="restCloseBtn" title="ปิด">✕</button>
+      </div>
+    </div>
+    <div class="timer-presets">
+      <button class="preset-chip" data-rest="45">45 วินาที</button>
+      <button class="preset-chip" data-rest="60">60 วินาที</button>
+      <button class="preset-chip" data-rest="75">75 วินาที</button>
+      <button class="preset-chip" data-rest="90">90 วินาที</button>
+      <button class="preset-chip" data-rest="120">2 นาที</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="workout">
+        <span class="nav-icon">🏋️</span>
+        <span>ฝึกวันนี้</span>
+      </button>
+      <button class="nav-item" data-tab="history">
+        <span class="nav-icon">📅</span>
+        <span>ประวัติ</span>
+      </button>
+      <button class="nav-item" data-tab="guide">
+        <span class="nav-icon">🛡️</span>
+        <span>คู่มือม้านั่ง</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Exercise Detail & Image Lightbox Modal -->
+  <div class="modal-backdrop" id="exerciseModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalExTitle" style="font-size: 1rem; font-weight: 700;">ชื่อท่า</h3>
+        <button class="icon-btn" id="closeExerciseModal">✕ ปิด</button>
+      </div>
+      <div class="modal-body" id="modalExBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
