@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGlow)"/>
+  <line x1="30" y1="255" x2="370" y2="255" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- Athlete in Hip Hinge Deadlift -->
+  <circle cx="242" cy="106" r="14" fill="#94a3b8"/>
+  <!-- Flat Back Torso -->
+  <path d="M228 118 L162 162" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
+  <!-- Posterior Chain Glow (Glutes & Hamstrings) -->
+  <ellipse cx="160" cy="166" rx="16" ry="13" fill="#ff5733" filter="url(#glow)"/>
+  <path d="M162 172 L188 210" stroke="#ff5733" stroke-width="16" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Shins -->
+  <path d="M188 210 L182 250" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
+  <!-- Arms hanging straight down holding dumbbells -->
+  <path d="M214 128 L214 212" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round"/>
+  <!-- Dumbbell -->
+  <rect x="194" y="212" width="40" height="12" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+  <!-- Upward Lift Arrow -->
+  <path d="M268 202 L268 134" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrow)" fill="none"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGlow)"/>
+  <line x1="30" y1="255" x2="370" y2="255" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- Support Wall/Bench Edge -->
+  <rect x="112" y="128" width="14" height="127" rx="3" fill="#334155"/>
+  <!-- Low Step -->
+  <rect x="182" y="240" width="60" height="15" rx="3" fill="#475569"/>
+  <!-- Athlete Standing -->
+  <circle cx="204" cy="64" r="14" fill="#94a3b8"/>
+  <path d="M204 82 L204 150" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
+  <!-- Hand holding support -->
+  <path d="M198 94 L156 126 L124 134" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Standing Leg (Left) on tiptoe -->
+  <path d="M204 152 L204 238" stroke="#64748b" stroke-width="15" stroke-linecap="round"/>
+  <!-- Calf Glow -->
+  <ellipse cx="200" cy="204" rx="10" ry="20" fill="#ff5733" filter="url(#glow)"/>
+  <!-- Raised right leg -->
+  <path d="M210 154 L236 184 L222 212" stroke="#475569" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Upward Arrow -->
+  <path d="M262 225 L262 162" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrow)" fill="none"/>
+</svg>

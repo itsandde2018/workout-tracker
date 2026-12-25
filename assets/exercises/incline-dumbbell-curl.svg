@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGlow)"/>
+  <line x1="30" y1="255" x2="370" y2="255" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- 45-deg Incline Bench -->
+  <path d="M118 122 L192 198 L260 198" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="152" y1="162" x2="152" y2="255" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+  <line x1="248" y1="202" x2="248" y2="255" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+  <!-- Athlete leaning back -->
+  <circle cx="144" cy="108" r="14" fill="#94a3b8"/>
+  <path d="M154 124 L200 186" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
+  <path d="M202 188 L260 188 L272 250" stroke="#64748b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Upper Arm hanging straight down + Bicep Glow -->
+  <path d="M168 138 L168 186" stroke="#ff5733" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Forearm curling up -->
+  <path d="M168 186 L216 164" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round"/>
+  <!-- Dumbbell -->
+  <rect x="210" y="148" width="14" height="28" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+  <!-- Curl Arc Arrow -->
+  <path d="M198 206 Q234 188 228 140" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrow)" fill="none"/>
+</svg>

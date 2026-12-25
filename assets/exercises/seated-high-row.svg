@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGlow)"/>
+  <line x1="30" y1="255" x2="370" y2="255" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- Cable Frame -->
+  <rect x="295" y="25" width="14" height="230" rx="3" fill="#334155"/>
+  <rect x="220" y="25" width="89" height="12" rx="3" fill="#334155"/>
+  <circle cx="242" cy="40" r="8" fill="#64748b"/>
+  <line x1="242" y1="48" x2="206" y2="132" stroke="#94a3b8" stroke-width="3"/>
+  <!-- Bench -->
+  <rect x="115" y="198" width="105" height="12" rx="4" fill="#334155"/>
+  <rect x="160" y="210" width="12" height="45" fill="#475569"/>
+  <!-- Athlete leaning back 25 deg -->
+  <circle cx="144" cy="112" r="14" fill="#94a3b8"/>
+  <path d="M150 130 L176 190" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
+  <!-- Upper Back & Rear Delt Glow -->
+  <ellipse cx="152" cy="142" rx="14" ry="15" fill="#ff5733" filter="url(#glow)"/>
+  <!-- Arms pulling high row -->
+  <path d="M158 138 L128 148 L206 132" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Legs -->
+  <path d="M178 192 L236 192 L248 250" stroke="#64748b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Arrow pulling back -->
+  <path d="M236 112 L182 126" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrow)" fill="none"/>
+</svg>

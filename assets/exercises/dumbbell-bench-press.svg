@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGlow)"/>
+  <line x1="30" y1="255" x2="370" y2="255" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- Flat Bench -->
+  <rect x="95" y="195" width="185" height="14" rx="5" fill="#334155"/>
+  <rect x="120" y="209" width="12" height="46" rx="3" fill="#475569"/>
+  <rect x="242" y="209" width="12" height="46" rx="3" fill="#475569"/>
+  <!-- Athlete lying flat -->
+  <circle cx="112" cy="178" r="15" fill="#94a3b8"/>
+  <path d="M132 182 L212 182 L215 195 L130 195 Z" fill="#64748b"/>
+  <!-- Chest muscle highlight -->
+  <ellipse cx="162" cy="180" rx="22" ry="10" fill="#ff5733" filter="url(#glow)"/>
+  <!-- Legs planted -->
+  <path d="M212 188 L268 188 L286 250" stroke="#64748b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Arms pressing up -->
+  <path d="M158 176 L158 112" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M174 176 L174 116" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>
+  <!-- Dumbbells -->
+  <rect x="136" y="96" width="58" height="10" rx="4" fill="#cbd5e1"/>
+  <rect x="132" y="88" width="12" height="26" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="186" y="88" width="12" height="26" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Motion Arrows -->
+  <path d="M122 145 L122 92" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrow)" fill="none"/>
+  <path d="M214 145 L214 92" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrow)" fill="none"/>
+</svg>

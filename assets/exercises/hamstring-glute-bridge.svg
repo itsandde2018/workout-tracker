@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGlow)"/>
+  <line x1="30" y1="255" x2="370" y2="255" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- Yoga Mat -->
+  <rect x="45" y="246" width="310" height="8" rx="4" fill="#334155"/>
+  <!-- Athlete Bridging with heels far out -->
+  <circle cx="84" cy="228" r="14" fill="#94a3b8"/>
+  <path d="M102 234 L188 182" stroke="#64748b" stroke-width="20" stroke-linecap="round"/>
+  <!-- Hamstring Glow (back of thigh) -->
+  <path d="M192 184 L268 180" stroke="#ff5733" stroke-width="17" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Extended shin to heel -->
+  <path d="M268 180 L318 242" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
+  <!-- Toe raised slightly -->
+  <path d="M318 242 L332 228" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <!-- Arms flat on mat -->
+  <path d="M122 234 L182 238" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <!-- Arrow -->
+  <path d="M204 236 L204 196" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="5 3" marker-end="url(#arrow)" fill="none"/>
+</svg>
